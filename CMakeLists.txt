@@ -17,7 +17,7 @@ include(utilities)
 include(pico_setup)
 
 # Project configuration
-set(PROJECT_NAME blink)
+set(PROJECT_NAME pico_joystick)
 project(${PROJECT_NAME} C CXX ASM)
 
 # Initialize SDK
@@ -49,6 +49,9 @@ generate_lint_target(FORMAT_SOURCES)
 
 add_executable(${PROJECT_NAME}
     src/main.cpp
+    src/adc_reader.cpp
+    src/button_reader.cpp
+    src/packet_sender.cpp
 )
 
 pico_enable_stdio_usb(${PROJECT_NAME} ${ENABLE_USB_STDIO})
@@ -58,6 +61,7 @@ target_link_libraries(${PROJECT_NAME}
     pico_stdlib
     pico_cyw43_arch_none
     pico_bootsel_via_double_reset
+    hardware_adc
 )
 
 pico_add_extra_outputs(${PROJECT_NAME})
@@ -88,6 +92,7 @@ foreach(TEST_FILE ${TEST_SOURCES})
         pico_stdlib
         pico_cyw43_arch_none
         pico_bootsel_via_double_reset
+        hardware_adc
     )
 
     pico_add_extra_outputs(${TEST_NAME})
