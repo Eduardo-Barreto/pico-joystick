@@ -7,6 +7,7 @@ const elements = {
     axisValue: document.getElementById('axis-value'),
     btnA: document.getElementById('btn-a'),
     btnB: document.getElementById('btn-b'),
+    vibrateToggle: document.getElementById('vibrate-toggle'),
 };
 
 let activeGamepad = null;
@@ -63,5 +64,55 @@ function loop() {
 
 window.addEventListener('gamepadconnected', onConnect);
 window.addEventListener('gamepaddisconnected', onDisconnect);
+
+let vibrationInterval = null;
+
+function startVibration() {
+    if (activeGamepad === null) return;
+
+    const gamepad = navigator.getGamepads()[activeGamepad];
+    if (!gamepad?.vibrationActuator) return;
+
+    gamepad.vibrationActuator.playEffect('dual-rumble', {
+        startDelay: 0,
+        duration: 1000,
+        weakMagnitude: 1.0,
+        strongMagnitude: 1.0,
+    });
+
+    vibrationInterval = setInterval(() => {
+        const gp = navigator.getGamepads()[activeGamepad];
+        if (gp?.vibrationActuator) {
+            gp.vibrationActuator.playEffect('dual-rumble', {
+                startDelay: 0,
+                duration: 1000,
+                weakMagnitude: 1.0,
+                strongMagnitude: 1.0,
+            });
+        }
+    }, 900);
+}
+
+function stopVibration() {
+    if (vibrationInterval) {
+        clearInterval(vibrationInterval);
+        vibrationInterval = null;
+    }
+
+    if (activeGamepad !== null) {
+        const gamepad = navigator.getGamepads()[activeGamepad];
+        if (gamepad?.vibrationActuator) {
+            gamepad.vibrationActuator.reset();
+        }
+    }
+}
+
+elements.vibrateToggle.addEventListener('change', (e) => {
+    if (e.target.checked) {
+        startVibration();
+    } else {
+        stopVibration();
+    }
+});
 
 loop();

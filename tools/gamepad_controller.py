@@ -22,12 +22,22 @@ BUTTON_2_MASK = 0x02
 
 
 class GamepadController:
-    def __init__(self, button_mapping: dict[str, str], axis_mapping: dict[str, str]):
+    def __init__(self, button_mapping: dict[str, str], axis_mapping: dict[str, str], vibration_callback=None):
         self.gamepad = vg.VX360Gamepad()
         self.button_mapping = button_mapping
         self.axis_mapping = axis_mapping
         self.current_buttons = 0
         self.current_axis = 0
+        self.vibration_callback = vibration_callback
+
+        if vibration_callback:
+            self.gamepad.register_notification(self._on_vibration)
+
+    def _on_vibration(self, client, target, large_motor, small_motor, led_number, user_data):
+        print(f"[VGAMEPAD] large={large_motor} small={small_motor}")
+        if self.vibration_callback:
+            intensity = max(large_motor, small_motor)
+            self.vibration_callback(intensity)
 
     def update(self, axis_value: int, buttons: int):
         self._update_axis(axis_value)
