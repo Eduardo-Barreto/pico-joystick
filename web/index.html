@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pico Joystick</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pico Joystick</h1>
+            <p class="subtitle" id="status">Waiting for controller</p>
+        </header>
+
+        <main id="gamepad-display" class="hidden">
+            <section class="stick-section">
+                <div class="stick-track">
+                    <div class="stick-groove"></div>
+                    <div id="stick-knob" class="stick-knob"></div>
+                </div>
+                <div class="stick-value">
+                    <span id="axis-value">0.00</span>
+                </div>
+            </section>
+
+            <section class="buttons-section">
+                <button id="btn-a" class="action-button">
+                    <span class="button-label">A</span>
+                </button>
+                <button id="btn-b" class="action-button">
+                    <span class="button-label">B</span>
+                </button>
+            </section>
+        </main>
+
+        <footer id="gamepad-info" class="hidden">
+            <span id="gamepad-name"></span>
+        </footer>
+    </div>
+
+    <script src="gamepad.js"></script>
+</body>
+</html>
