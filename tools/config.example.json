@@ -1,0 +1,21 @@
+{
+  "serial": {
+    "port": "/dev/ttyACM0",
+    "baudrate": 115200
+  },
+  "calibration": {
+    "potentiometer": {
+      "min": 0,
+      "max": 4095,
+      "deadzone": 50,
+      "invert": false
+    }
+  },
+  "buttonMapping": {
+    "button1": "A",
+    "button2": "B"
+  },
+  "axisMapping": {
+    "potentiometer": "left_stick_x"
+  }
+}
